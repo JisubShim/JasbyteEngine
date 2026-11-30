@@ -107,7 +107,7 @@ namespace Jasbyte
 
 	void Engine::OnInitialized()
 	{
-		if (m_currentLevel == nullptr)
+		if (m_currentLevel == nullptr || m_currentLevel->HasInitialized())
 		{
 			return;
 		}
