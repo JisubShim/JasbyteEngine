@@ -1,5 +1,6 @@
 ﻿#include "Engine.h"
 #include "Level/Level.h"
+#include "Input/Input.h"
 #include <iostream>
 #include <Windows.h>
 #include <stdint.h>
@@ -11,6 +12,7 @@ namespace Jasbyte
 
 	Engine::Engine()
 	{
+		// Engine 싱글톤 객체 할당
 		if (s_instance != nullptr)
 		{
 			std::cerr << "Engine은 하나만 생성할 수 있습니다.\n";
@@ -18,6 +20,9 @@ namespace Jasbyte
 		}
 
 		s_instance = this;
+
+		// Input 객체 할당
+		m_input = std::make_unique<Input>();
 	}
 
 	Engine::~Engine()
@@ -103,6 +108,9 @@ namespace Jasbyte
 
 	void Engine::ProcessInput()
 	{
+		assert(m_input);
+
+		m_input->ProcessInput();
 	}
 
 	void Engine::OnInitialized()
@@ -146,6 +154,8 @@ namespace Jasbyte
 
 	void Engine::SavePreviousInput()
 	{
+		assert(m_input);
+		m_input->SavePreviousInput();
 	}
 
 	void Engine::Shutdown()

@@ -1,5 +1,7 @@
 ﻿#include "TestActor.h"
+#include "Input/Input.h"
 #include <iostream>
+#include <windows.h>
 
 namespace Jasbyte
 {
@@ -7,6 +9,19 @@ namespace Jasbyte
 	{
 		Actor::Tick(deltaTime);
 
-		std::cout << "TestActor::Tick() - deltaTime: " << deltaTime << "| FPS: " << (1.0f / deltaTime) << '\n';
+		if (Input::Instance().GetKeyDown('A'))
+		{
+			std::cout << "A GetKeyDown\n";
+		}
+
+		if (Input::Instance().GetKey('A'))
+		{
+			std::cout << "A GetKey\n";
+		}
+
+		if (Input::Instance().GetKeyUp('A'))
+		{
+			std::cout << "A GetKeyUp\n";
+		}
 	}
 }

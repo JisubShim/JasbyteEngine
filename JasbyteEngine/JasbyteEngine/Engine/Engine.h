@@ -4,6 +4,7 @@
 namespace Jasbyte
 {
 	class Level;
+	class Input;
 
 	class Engine
 	{
@@ -75,5 +76,8 @@ namespace Jasbyte
 
 		// 전환 요청된 레벨
 		std::shared_ptr<Level> m_nextLevel;
+
+		// 입력 시스템
+		std::unique_ptr<Input> m_input;
 	};
 }
