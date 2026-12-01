@@ -428,6 +428,6 @@ FodyWeavers.xsd
 #*.lscache
 
 # 엔진 빌드 이벤트 산출물
-JasbyteEngine/Includes/
+JasbyteEngine/Include/
 JasbyteEngine/Library/
 *.i

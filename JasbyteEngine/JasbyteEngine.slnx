@@ -3,4 +3,7 @@
     <Platform Name="x64" />
   </Configurations>
   <Project Path="JasbyteEngine/JasbyteEngine.vcxproj" Id="5dbb7809-cf60-4f76-99fe-a2aac928c185" />
+  <Project Path="JasbyteGame/JasbyteGame.vcxproj" Id="9250bf2e-feb2-4d13-9dec-063f8f0f3011">
+    <BuildDependency Project="JasbyteEngine/JasbyteEngine.vcxproj" />
+  </Project>
 </Solution>

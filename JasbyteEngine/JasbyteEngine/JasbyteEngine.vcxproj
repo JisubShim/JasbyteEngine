@@ -69,7 +69,7 @@
       <EnableSegmentHeap>true</EnableSegmentHeap>
     </Manifest>
     <PreBuildEvent>
-      <Command>xcopy *.h ..\Includes\JasbyteEngine\ /e /y /i</Command>
+      <Command>xcopy *.h ..\Include\JasbyteEngine\ /e /y /i</Command>
     </PreBuildEvent>
     <PostBuildEvent>
       <Command>xcopy $(OutDir)JasbyteEngine.dll ..\Library\JasbyteEngine\$(Configuration)\ /e /y /i
@@ -97,7 +97,7 @@ xcopy $(OutDir)JasbyteEngine.lib ..\Library\JasbyteEngine\$(Configuration)\ /e /
       <EnableSegmentHeap>true</EnableSegmentHeap>
     </Manifest>
     <PreBuildEvent>
-      <Command>xcopy *.h ..\Includes\JasbyteEngine\ /e /y /i</Command>
+      <Command>xcopy *.h ..\Include\JasbyteEngine\ /e /y /i</Command>
     </PreBuildEvent>
     <PostBuildEvent>
       <Command>xcopy $(OutDir)JasbyteEngine.dll ..\Library\JasbyteEngine\$(Configuration)\ /e /y /i
@@ -107,21 +107,16 @@ xcopy $(OutDir)JasbyteEngine.lib ..\Library\JasbyteEngine\$(Configuration)\ /e /
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Actor\Actor.cpp" />
-    <ClCompile Include="Actor\TestActor.cpp" />
     <ClCompile Include="Engine\Engine.cpp" />
     <ClCompile Include="Input\Input.cpp" />
     <ClCompile Include="Level\Level.cpp" />
-    <ClCompile Include="Level\TestLevel.cpp" />
-    <ClCompile Include="Main.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Actor\Actor.h" />
-    <ClInclude Include="Actor\TestActor.h" />
     <ClInclude Include="Core\Core.h" />
     <ClInclude Include="Engine\Engine.h" />
     <ClInclude Include="Input\Input.h" />
     <ClInclude Include="Level\Level.h" />
-    <ClInclude Include="Level\TestLevel.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
