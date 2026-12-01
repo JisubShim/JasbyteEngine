@@ -1,5 +1,6 @@
 ﻿#pragma once
 
+#include "Core/Core.h"
 #include "Actor/Actor.h"
 #include <vector>
 #include <memory>
@@ -7,7 +8,7 @@
 namespace Jasbyte
 {
 	// 모든 게임 레벨의 부모 클래스이며, 게임에 배치되는 액터 관리
-	class Level : public std::enable_shared_from_this<Level>
+	class JASBYTE_API Level : public std::enable_shared_from_this<Level>
 	{
 		friend class Engine;
 
