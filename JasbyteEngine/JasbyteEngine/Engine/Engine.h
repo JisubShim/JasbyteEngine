@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include "Core/Core.h"
 #include <memory>
 
 namespace Jasbyte
@@ -6,7 +7,7 @@ namespace Jasbyte
 	class Level;
 	class Input;
 
-	class Engine
+	class JASBYTE_API Engine
 	{
 		// 엔진 설정
 		struct EngineSettings

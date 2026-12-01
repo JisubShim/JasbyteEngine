@@ -1,12 +1,13 @@
 ﻿#pragma once
 
+#include "Core/Core.h"
 #include <memory>
 
 namespace Jasbyte
 {
 	class Level;
 
-	class Actor
+	class JASBYTE_API Actor
 	{
 	public:
 		Actor();

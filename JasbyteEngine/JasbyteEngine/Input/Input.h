@@ -1,8 +1,11 @@
 ﻿#pragma once
+
+#include "Core/Core.h"
+
 namespace Jasbyte
 {
 	// 입력 관련 기능
-	class Input
+	class JASBYTE_API Input
 	{
 		friend class Engine;
 

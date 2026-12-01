@@ -426,3 +426,8 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# 엔진 빌드 이벤트 산출물
+JasbyteEngine/Include/
+JasbyteEngine/Library/
+*.i
