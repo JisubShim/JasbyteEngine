@@ -69,7 +69,8 @@
       <EnableSegmentHeap>true</EnableSegmentHeap>
     </Manifest>
     <PreBuildEvent>
-      <Command>xcopy *.h ..\Include\JasbyteEngine\ /e /y /i</Command>
+      <Command>if exist ..\Include\JasbyteEngine rmdir /s /q ..\Include\JasbyteEngine
+xcopy *.h ..\Include\JasbyteEngine\ /e /y /i</Command>
     </PreBuildEvent>
     <PostBuildEvent>
       <Command>xcopy $(OutDir)JasbyteEngine.dll ..\Library\JasbyteEngine\$(Configuration)\ /e /y /i
@@ -97,7 +98,8 @@ xcopy $(OutDir)JasbyteEngine.lib ..\Library\JasbyteEngine\$(Configuration)\ /e /
       <EnableSegmentHeap>true</EnableSegmentHeap>
     </Manifest>
     <PreBuildEvent>
-      <Command>xcopy *.h ..\Include\JasbyteEngine\ /e /y /i</Command>
+      <Command>if exist ..\Include\JasbyteEngine rmdir /s /q ..\Include\JasbyteEngine
+xcopy *.h ..\Include\JasbyteEngine\ /e /y /i</Command>
     </PreBuildEvent>
     <PostBuildEvent>
       <Command>xcopy $(OutDir)JasbyteEngine.dll ..\Library\JasbyteEngine\$(Configuration)\ /e /y /i
