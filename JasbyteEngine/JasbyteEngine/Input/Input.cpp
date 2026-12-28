@@ -41,11 +41,11 @@ namespace Jasbyte
 		return m_keyInputStates[keyCode].m_isKeyDown;
 	}
 
-	void Input::ProcessInput()
+	void Input::ProcessInput(bool hasFocus)
 	{
 		for (int i = 0; i < m_keyCount; ++i)
 		{
-			m_keyInputStates[i].m_isKeyDown = (GetAsyncKeyState(i) & 0x8000) != 0;
+			m_keyInputStates[i].m_isKeyDown = hasFocus && (GetAsyncKeyState(i) & 0x8000) != 0;
 		}
 	}
 

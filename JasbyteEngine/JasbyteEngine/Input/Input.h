@@ -37,7 +37,7 @@ namespace Jasbyte
 
 	private:
 		// 현재 프레임에 키 입력이 눌렸는지 여부를 확인한다.
-		void ProcessInput();
+		void ProcessInput(bool hasFocus);
 
 		// 현재 프레임의 입력 상태를 이전 프레임 상태로 저장한다.
 		void SavePreviousInput();

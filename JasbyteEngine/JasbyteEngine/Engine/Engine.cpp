@@ -120,7 +120,7 @@ namespace Jasbyte
 	{
 		assert(m_input);
 
-		m_input->ProcessInput();
+		m_input->ProcessInput(m_window->HasFocus());
 	}
 
 	void Engine::OnInitialized()

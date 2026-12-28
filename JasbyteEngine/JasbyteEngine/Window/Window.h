@@ -20,6 +20,8 @@ namespace Jasbyte
 		int GetWidth() const { return m_width; }
 		int GetHeight() const { return m_height; }
 
+		bool HasFocus() const { return GetForegroundWindow() == m_hwnd; }
+
 	private:
 		static LRESULT CALLBACK WndProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam);
 
