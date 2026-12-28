@@ -1,5 +1,4 @@
 ﻿#include "Window.h"
-#include <windows.h>
 #include <assert.h>
 namespace Jasbyte
 {
@@ -16,7 +15,7 @@ namespace Jasbyte
 		windowClass.lpszClassName = kClassName;
 		RegisterClassExW(&windowClass);
 
-		// 클라이언트 영역이 width x height가 되도록 테두리 포함 크기 계산
+		// 클라이언트 영역이 width x height가 되도록 테두리를 포함한 창 크기 계산
 		const DWORD style = WS_OVERLAPPEDWINDOW;
 		RECT rect = { 0, 0, width, height };
 		AdjustWindowRect(&rect, style, FALSE);
@@ -32,7 +31,7 @@ namespace Jasbyte
 
 	Window::~Window()
 	{
-		// 사용자가 닫기를 눌렀다면 이미 파괴된 상태
+		// 닫기 버튼으로 종료했다면 창이 이미 파괴된 상태
 		if (IsWindow(m_hwnd))
 		{
 			DestroyWindow(m_hwnd);
@@ -50,7 +49,7 @@ namespace Jasbyte
 				return false;
 			}
 			TranslateMessage(&message);
-			DispatchMessageW(&message);   // WndProc 호출
+			DispatchMessageW(&message); // WndProc 호출
 		}
 		return true;
 	}
@@ -60,9 +59,12 @@ namespace Jasbyte
 		switch (message)
 		{
 		case WM_DESTROY:
+			// 메시지 큐에 WM_QUIT을 넣어 게임 루프 종료
 			PostQuitMessage(0);
 			return 0;
 		}
-		return DefWindowProcW(hwnd, message, wParam, lParam);   // 나머지는 기본 처리
+
+		// 직접 처리하지 않는 메시지는 Windows 기본 동작에 맡김
+		return DefWindowProcW(hwnd, message, wParam, lParam);
 	}
 }
