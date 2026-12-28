@@ -1,5 +1,6 @@
 ﻿#include "TestActor.h"
 #include "Input/Input.h"
+#include "Engine/Engine.h"
 #include <iostream>
 #include <windows.h>
 
@@ -8,6 +9,11 @@ namespace Jasbyte
 	void TestActor::Tick(float deltaTime)
 	{
 		Actor::Tick(deltaTime);
+
+		if (Input::Instance().GetKeyDown(VK_ESCAPE))
+		{
+			Engine::Instance().Quit();
+		}
 
 		if (Input::Instance().GetKeyDown('A'))
 		{
