@@ -1,6 +1,7 @@
 ﻿#include "Engine.h"
 #include "Level/Level.h"
 #include "Input/Input.h"
+#include "Window/Window.h"
 #include <iostream>
 #include <Windows.h>
 #include <stdint.h>
@@ -23,6 +24,9 @@ namespace Jasbyte
 
 		// Input 객체 할당
 		m_input = std::make_unique<Input>();
+
+		// Window 객체 할당
+		m_window = std::make_unique<Window>(m_settings.title, m_settings.width, m_settings.height);
 	}
 
 	Engine::~Engine()
@@ -46,6 +50,12 @@ namespace Jasbyte
 
 		while (m_isQuitting == false)
 		{
+			if (m_window->ProcessMessages() == false)
+			{
+				Quit();
+				break;
+			}
+
 			// 입력 처리
 			ProcessInput();
 

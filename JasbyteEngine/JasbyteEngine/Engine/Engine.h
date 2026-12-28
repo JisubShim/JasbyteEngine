@@ -1,11 +1,13 @@
 ﻿#pragma once
 #include "Core/Core.h"
 #include <memory>
+#include <string>
 
 namespace Jasbyte
 {
 	class Level;
 	class Input;
+	class Window;
 
 	class JASBYTE_API Engine
 	{
@@ -14,6 +16,10 @@ namespace Jasbyte
 		{
 			// 목표 프레임 속도
 			int targetFPS = 120;
+
+			std::wstring title = L"Jasbyte Engine";
+			int width = 1280;
+			int height = 720;
 		};
 
 	public:
@@ -80,5 +86,8 @@ namespace Jasbyte
 
 		// 입력 시스템
 		std::unique_ptr<Input> m_input;
+
+		// 윈도우 창
+		std::unique_ptr<Window> m_window;
 	};
 }
